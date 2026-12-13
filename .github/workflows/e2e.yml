@@ -10,6 +10,9 @@ jobs:
   e2e:
     name: hugo ${{ matrix.hugo-label }}
     runs-on: ubuntu-latest
+    env:
+      # Hugo 0.171.0 removed the bundled LibSass, so toCSS needs Dart Sass on PATH.
+      DART_SASS_VERSION: 1.109.0
 
     strategy:
       fail-fast: false
@@ -25,6 +28,13 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
+    - name: Install Dart Sass
+      run: |
+        curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+        mkdir -p "${HOME}/.local"
+        tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+        echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
+
     - name: Setup Hugo
       uses: peaceiris/actions-hugo@v3
       with:
@@ -36,6 +46,9 @@ jobs:
       with:
         node-version: 24.x
         cache: 'npm'
+
+    - name: Show Hugo environment
+      run: hugo env
 
     - run: npm ci
 
