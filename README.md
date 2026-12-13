@@ -4,8 +4,14 @@
 
 Massively theme ported from [HTML5 UP](https://html5up.net/) for use with the [Hugo static site generator](https://gohugo.io/).
 
-> **Requires Hugo 0.158.0 or later** (extended edition, for Sass support). Older
-> versions will fail to build — see [CHANGELOG](CHANGELOG.md) for the `7.0.0` notes.
+> **Requires Hugo 0.158.0 or later.** Older versions will fail to build — see
+> [CHANGELOG](CHANGELOG.md) for the `7.0.0` notes.
+>
+> **Requires [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass)** to compile
+> the theme's styles. Hugo 0.171.0 removed the Sass compiler it used to bundle, so
+> the `sass` executable must be on your `PATH` (e.g. `brew install sass/sass/sass`)
+> in development and in your build/CI environment. Run `hugo env` to check it is
+> detected. On Hugo 0.158–0.170 the extended edition still works without it.
 
 ![](images/device-screenshots.png)
 
