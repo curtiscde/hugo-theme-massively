@@ -31,6 +31,6 @@
   "devDependencies": {
     "cypress": "^16.0.0",
     "start-server-and-test": "^3.0.12",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   }
 }
